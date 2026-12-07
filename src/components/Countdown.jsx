@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Download, Check } from 'lucide-react';
 import { weddingConfig } from '../data/weddingConfig';
 
@@ -10,6 +10,32 @@ export function getWeddingCalendarUrl() {
   const location = encodeURIComponent(`${weddingConfig.venue.name}, ${weddingConfig.venue.address}`);
   const dates = '20270103T053000Z/20270103T061600Z';
   return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${dates}&details=${details}&location=${location}`;
+}
+
+function FlipUnit({ value, label }) {
+  const formatted = String(value).padStart(2, '0');
+  const prevRef = useRef(formatted);
+  const [flipping, setFlipping] = useState(false);
+
+  useEffect(() => {
+    if (prevRef.current !== formatted) {
+      prevRef.current = formatted;
+      setFlipping(true);
+      const timer = setTimeout(() => setFlipping(false), 450);
+      return () => clearTimeout(timer);
+    }
+  }, [formatted]);
+
+  return (
+    <div className={`countdown-box ${flipping ? 'is-flipping' : ''}`}>
+      <div className="countdown-flip-stage">
+        <span key={formatted} className={`countdown-num ${flipping ? 'flip-animate' : ''}`}>
+          {formatted}
+        </span>
+      </div>
+      <span className="countdown-label">{label}</span>
+    </div>
+  );
 }
 
 export default function Countdown() {
@@ -80,32 +106,20 @@ export default function Countdown() {
   return (
     <div className="countdown-wrapper" style={{ width: '100%', maxWidth: '440px' }}>
       <div className="countdown-container" role="timer" aria-label="Countdown to wedding date">
-        <div className="countdown-box">
-          <span className="countdown-num">{String(timeLeft.days).padStart(2, '0')}</span>
-          <span className="countdown-label">Days</span>
-        </div>
-        <div className="countdown-box">
-          <span className="countdown-num">{String(timeLeft.hours).padStart(2, '0')}</span>
-          <span className="countdown-label">Hours</span>
-        </div>
-        <div className="countdown-box">
-          <span className="countdown-num">{String(timeLeft.minutes).padStart(2, '0')}</span>
-          <span className="countdown-label">Mins</span>
-        </div>
-        <div className="countdown-box">
-          <span className="countdown-num">{String(timeLeft.seconds).padStart(2, '0')}</span>
-          <span className="countdown-label">Secs</span>
-        </div>
+        <FlipUnit value={timeLeft.days} label="Days" />
+        <FlipUnit value={timeLeft.hours} label="Hours" />
+        <FlipUnit value={timeLeft.minutes} label="Mins" />
+        <FlipUnit value={timeLeft.seconds} label="Secs" />
       </div>
 
       <div className="countdown-calendar-action">
         <button
           onClick={downloadIcsFile}
-          className="btn-gold-secondary"
-          style={{ fontSize: '0.84rem', padding: '0.65rem 1.15rem' }}
+          className="ics-subtle-btn"
+          type="button"
         >
-          {calendarDownloaded ? <Check size={15} /> : <Download size={15} />}
-          {calendarDownloaded ? 'Saved (.ics)' : 'Download calendar file'}
+          {calendarDownloaded ? <Check size={14} /> : <Download size={14} />}
+          {calendarDownloaded ? 'Calendar saved (.ics)' : 'Add .ics calendar file'}
         </button>
       </div>
     </div>

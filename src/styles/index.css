@@ -184,7 +184,9 @@ body {
 
 .section-divider .symbol {
   color: var(--g300);
-  font-size: 1.4rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   animation: pulse-sacred 3s ease-in-out infinite;
 }
 
@@ -305,6 +307,19 @@ body {
 .reveal.in-view {
   opacity: 1;
   transform: translateY(0) scale(1);
+}
+
+/* Scroll-reactive 3D card perspective (applied cleanly once revealed or non-reveal) */
+.card-3d-scroll:not(.reveal),
+.reveal.in-view.card-3d-scroll {
+  transform: perspective(1100px) rotateX(var(--scroll-tilt, 0deg)) scale(calc(0.985 + 0.015 * var(--scroll-focus, 1)));
+  will-change: transform;
+}
+
+@media (hover: hover) {
+  .glass-card.card-3d-scroll:hover {
+    transform: translateY(-6px) perspective(1200px) translateZ(12px);
+  }
 }
 
 .reveal-left {
@@ -462,6 +477,16 @@ body {
 @keyframes petal-fall {
   0%   { transform: translateY(-10px) rotate(0deg) scale(1); opacity: 0.8; }
   100% { transform: translateY(100vh) rotate(720deg) scale(0.4); opacity: 0; }
+}
+
+/* ── 3D Canvas Petals ── */
+#petals-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
 }
 
 /* ── Ambient Sparkle Field ── */

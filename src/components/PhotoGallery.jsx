@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { X, ChevronLeft, ChevronRight, Maximize2, Play, Pause } from 'lucide-react';
 import { weddingConfig } from '../data/weddingConfig';
+import { LotusOrnamentSvg } from './GoldOrnaments';
 
 export default function PhotoGallery() {
   const [selectedPhoto, setSelectedPhoto] = useState(null);
@@ -88,7 +89,7 @@ export default function PhotoGallery() {
           <h2 className="section-title text-gold">Captured Moments</h2>
           <div className="section-divider">
             <span className="line" />
-            <span className="symbol">❦</span>
+            <span className="symbol"><LotusOrnamentSvg size={22} /></span>
             <span className="line" />
           </div>
           <p style={{ maxWidth: '580px', margin: '1rem auto 0', color: 'var(--text-secondary)', fontSize: '1rem', fontStyle: 'italic', fontFamily: 'var(--f-editorial)' }}>
@@ -173,7 +174,7 @@ export default function PhotoGallery() {
               <ChevronRight size={18} />
             </button>
           </div>
-          <p className="swipe-hint-text"><span>👈</span> Swipe or tap sides • Tap center to zoom <span>👉</span></p>
+          <p className="swipe-hint-text">Swipe or tap sides • Tap center photo to zoom</p>
         </div>
 
         {/* Desktop grid */}

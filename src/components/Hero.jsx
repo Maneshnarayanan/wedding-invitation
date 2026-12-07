@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { Calendar, MapPin } from 'lucide-react';
 import { weddingConfig } from '../data/weddingConfig';
 import Countdown, { getWeddingCalendarUrl } from './Countdown';
+import { NilavilakkuSvg, GoldSparkleSvg } from './GoldOrnaments';
 
 export default function Hero() {
   const bgRef = useRef(null);
@@ -23,64 +24,56 @@ export default function Hero() {
   return (
     <section className="hero-section" id="home">
 
-      {/* ── Layered Background ── */}
+      {/* ── Layered Background (First Couple Photo) ── */}
       <div className="hero-bg">
         <img
           ref={bgRef}
           src={weddingConfig.couplePhotoFirst}
-          alt=""
+          alt={`${weddingConfig.groom.fullName} & ${weddingConfig.bride.fullName}`}
           className="hero-bg-image"
           fetchPriority="high"
         />
         <div className="hero-bg-gradient" />
 
-        {/* SVG Mandala rings (desktop only via CSS opacity) */}
+        {/* Sacred rotating SVG Mandala rings */}
         <svg className="hero-mandala" viewBox="0 0 900 900" aria-hidden="true">
           <circle className="ring-1" cx="450" cy="450" r="380" strokeWidth="1" strokeDasharray="8 16" />
-          <circle className="ring-2" cx="450" cy="450" r="310" strokeWidth="0.5" strokeDasharray="4 20" />
+          <circle className="ring-2" cx="450" cy="450" r="310" strokeWidth="0.6" strokeDasharray="4 20" />
           <circle className="ring-3" cx="450" cy="450" r="240" strokeWidth="1.5" strokeDasharray="12 8" />
-          <circle cx="450" cy="450" r="170" strokeWidth="0.5" strokeDasharray="6 12" />
+          <circle cx="450" cy="450" r="170" strokeWidth="0.6" strokeDasharray="6 12" />
           <circle cx="450" cy="450" r="100" strokeWidth="1" strokeDasharray="3 9" />
-          {[0, 45, 90, 135, 180, 225, 270, 315].map(a => {
-            const r = Math.PI * a / 180;
-            const x1 = 450 + 100 * Math.cos(r), y1 = 450 + 100 * Math.sin(r);
-            const x2 = 450 + 380 * Math.cos(r), y2 = 450 + 380 * Math.sin(r);
+          {[0, 45, 90, 135, 180, 225, 270, 315].map((a) => {
+            const r = (Math.PI * a) / 180;
+            const x1 = 450 + 100 * Math.cos(r);
+            const y1 = 450 + 100 * Math.sin(r);
+            const x2 = 450 + 380 * Math.cos(r);
+            const y2 = 450 + 380 * Math.sin(r);
             return <line key={a} x1={x1} y1={y1} x2={x2} y2={y2} stroke="rgba(229,165,0,0.9)" strokeWidth="0.5" />;
           })}
         </svg>
       </div>
 
-      {/* ── Mobile Portrait Card (visible only on mobile) ── */}
-      <div className="hero-mobile-portrait" aria-hidden="true">
-        <div className="hero-mobile-portrait-frame">
-          <img
-            src={weddingConfig.couplePhotoSecond}
-            alt={`${weddingConfig.groom.fullName} & ${weddingConfig.bride.fullName}`}
-            className="hero-mobile-portrait-img"
-          />
-          {/* Gradient overlay so text below reads clearly */}
-          <div className="hero-mobile-portrait-fade" />
-        </div>
-      </div>
-
-      {/* ── Cover text ── */}
+      {/* ── Cover Layer ── */}
       <div className="hero-cover">
-        {/* Desktop arch frame */}
+        {/* Desktop ambient arch frame */}
         <div className="hero-portrait-frame">
           <img src={weddingConfig.couplePhotoFirst} alt="" />
         </div>
 
         <div className="hero-cover-content">
+          <span className="hero-mobile-crest" aria-hidden="true">
+            <NilavilakkuSvg size={24} />
+          </span>
           <p className="font-malayalam hero-invocation">
             ॥ ശ്രീ ഗുരുഭ്യോ നമഃ • ശുഭ വിവാഹം ॥
           </p>
           <span className="hero-subtitle">Wedding Invitation</span>
           <h1 className="hero-names">
-            <span className="hero-sparkle">✨</span>
+            <span className="hero-sparkle"><GoldSparkleSvg size={20} /></span>
             <span className="text-gold font-royal">{weddingConfig.groom.fullName}</span>
             <span className="ampersand">&</span>
             <span className="text-gold font-royal">{weddingConfig.bride.fullName}</span>
-            <span className="hero-sparkle">💛</span>
+            <span className="hero-sparkle"><GoldSparkleSvg size={20} /></span>
           </h1>
         </div>
       </div>
@@ -89,7 +82,7 @@ export default function Hero() {
       <div className="hero-quick-info">
 
         {/* Muhurtham seal */}
-        <div className="muhurtham-seal">
+        <div className="muhurtham-seal card-3d-scroll">
           <div className="seal-date-row">
             <Calendar size={15} style={{ color: 'var(--g400)', flexShrink: 0 }} />
             <span style={{ fontFamily: 'var(--f-royal)', fontWeight: 600 }}>
@@ -102,7 +95,7 @@ export default function Hero() {
           </div>
           <span className="font-malayalam seal-malayalam-date">{weddingConfig.malayalamDate}</span>
           <div className="seal-muhurtham-highlight">
-            <span className="seal-lamp">🪔</span>
+            <span className="seal-lamp"><NilavilakkuSvg size={18} /></span>
             <span style={{ fontWeight: 600 }}>Muhurtham: {weddingConfig.muhurthamTime}</span>
           </div>
         </div>
@@ -119,7 +112,7 @@ export default function Hero() {
             rel="noopener noreferrer"
             className="btn-gold-primary"
           >
-            <Calendar size={17} /> Save the Date
+            <Calendar size={16} /> Save Date
           </a>
           <a
             href={weddingConfig.venue.googleMapsUrl}
@@ -127,7 +120,7 @@ export default function Hero() {
             rel="noopener noreferrer"
             className="btn-gold-secondary"
           >
-            <MapPin size={17} /> Get Directions
+            <MapPin size={16} /> Directions
           </a>
         </div>
 

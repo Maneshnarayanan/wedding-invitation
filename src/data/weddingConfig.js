@@ -1,8 +1,6 @@
 // Real Couple Photos
 import couplePhotoFirst from '../assets/images_web/profilepictogether_first.jpg';
 import couplePhotoSecond from '../assets/images_web/profilepic_together_second.jpg';
-import groomPhoto from '../assets/images_web/groom_profile.jpg';
-import bridePhoto from '../assets/images_web/bride_profile.jpg';
 import ringPhoto from '../assets/images_web/ring_focused.jpg';
 import togetherSidePhoto from '../assets/images_web/together_side_by_side.jpg';
 import togetherWalkPhoto from '../assets/images_web/together_walk.jpg';
@@ -20,16 +18,14 @@ export const weddingConfig = {
     fullName: "Manesh K",
     parents: "Narayanan T & Omana Narayanan",
     role: "The Groom",
-    bio: "Blessed by the love of family and elders, eagerly looking forward to starting an auspicious new chapter with Pooja.",
-    photo: groomPhoto
+    bio: "Blessed by the love of family and elders, eagerly looking forward to starting an auspicious new chapter with Pooja."
   },
   bride: {
     name: "Pooja",
     fullName: "Pooja S",
     parents: "(Late) Sheena Poojary & Pushpalatha",
     role: "The Bride",
-    bio: "Carrying cherished blessings from her loving family and ancestors, stepping into a lifetime of togetherness with Manesh.",
-    photo: bridePhoto
+    bio: "Carrying cherished blessings from her loving family and ancestors, stepping into a lifetime of togetherness with Manesh."
   },
   weddingDate: "2027-01-03T11:00:00",
   weddingDateFormatted: "Sunday, January 3, 2027",
@@ -104,11 +100,11 @@ export const weddingConfig = {
   ],
 
   gallery: [
-    {
-      url: togetherSidePhoto,
-      title: "Two Souls, One Heart",
-      caption: "United in love, blessed by family and elders."
-    },
+    // {
+    //   url: togetherSidePhoto,
+    //   title: "Two Souls, One Heart",
+    //   caption: "United in love, blessed by family and elders."
+    // },
     {
       url: togetherWalkPhoto,
       title: "Hand in Hand",

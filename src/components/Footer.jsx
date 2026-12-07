@@ -16,7 +16,7 @@ export default function Footer() {
       <div className="container">
 
         {/* Blessing Card */}
-        <div className="footer-blessing-card reveal">
+        <div className="footer-blessing-card card-3d-scroll reveal">
           <span className="footer-blessing-label">A Blessing for the Journey</span>
           <p className="font-malayalam footer-blessing-malayalam">{weddingConfig.sacredSloka.malayalam}</p>
           <p className="footer-blessing-meaning">{weddingConfig.sacredSloka.meaning}</p>

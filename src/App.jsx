@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import Navbar from './components/Navbar';
 import BackgroundSparkles from './components/BackgroundSparkles';
+import PetalsCanvas from './components/PetalsCanvas';
 import Hero from './components/Hero';
 import CoupleStory from './components/CoupleStory';
 import EventsTimeline from './components/EventsTimeline';
@@ -8,6 +9,8 @@ import PhotoGallery from './components/PhotoGallery';
 import Footer from './components/Footer';
 import OpeningCeremony from './components/OpeningCeremony';
 import MobileActionDock from './components/MobileActionDock';
+import MusicPlayer from './components/MusicPlayer';
+import useScroll3DDepth from './hooks/useScroll3DDepth';
 
 // Scroll reveal for .reveal, .reveal-left, .reveal-right
 function useScrollReveal() {
@@ -38,10 +41,12 @@ function useScrollReveal() {
 
 export default function App() {
   useScrollReveal();
+  useScroll3DDepth();
 
   return (
     <div className="wedding-app">
       <BackgroundSparkles />
+      <PetalsCanvas />
       <OpeningCeremony />
       <Navbar />
 
@@ -52,6 +57,7 @@ export default function App() {
         <PhotoGallery />
       </main>
 
+      <MusicPlayer />
       <MobileActionDock />
       <Footer />
     </div>

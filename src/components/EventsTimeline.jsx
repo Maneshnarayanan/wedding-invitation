@@ -2,6 +2,7 @@ import React from 'react';
 import { Calendar, Clock, Shirt, HeartHandshake, Sparkles } from 'lucide-react';
 import { weddingConfig } from '../data/weddingConfig';
 import VenueMap from './VenueMap';
+import { LotusOrnamentSvg } from './GoldOrnaments';
 
 const iconMap = {
   HeartHandshake,
@@ -18,7 +19,7 @@ export default function EventsTimeline() {
           <h2 className="section-title text-gold">Ceremony &amp; Venue</h2>
           <div className="section-divider">
             <span className="line" />
-            <span className="symbol">❦</span>
+            <span className="symbol"><LotusOrnamentSvg size={22} /></span>
             <span className="line" />
           </div>
           <p className="font-malayalam" style={{ maxWidth: '640px', margin: '1rem auto 0', color: 'var(--g300)', fontSize: '1.05rem', lineHeight: 1.8 }}>
@@ -31,7 +32,7 @@ export default function EventsTimeline() {
             const IconComponent = iconMap[event.icon] || HeartHandshake;
 
             return (
-              <div key={event.id} className="event-card glass-card reveal" style={{ padding: '2.5rem' }}>
+              <div key={event.id} className="event-card glass-card card-3d-scroll reveal" style={{ padding: '2.5rem' }}>
                 <div className="event-overview">
                   <div className="event-icon-badge">
                     <IconComponent size={32} />

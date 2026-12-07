@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import confetti from 'canvas-confetti';
-import { Navigation, Calendar, Flower2 } from 'lucide-react';
+import { Navigation, Calendar } from 'lucide-react';
 import { weddingConfig } from '../data/weddingConfig';
 import { getWeddingCalendarUrl } from './Countdown';
+import { BlossomPetalSvg, GoldSparkleSvg } from './GoldOrnaments';
 
 export default function MobileActionDock() {
   const [showToast, setShowToast] = useState(false);
@@ -49,9 +50,9 @@ export default function MobileActionDock() {
       {/* Toast */}
       {showToast && (
         <div className="blessing-toast" role="status" aria-live="polite">
-          <span style={{ fontSize: '1.4rem' }}>🌸</span>
+          <BlossomPetalSvg size={22} />
           <span className="font-malayalam toast-malayalam-text">പുഷ്പവൃഷ്ടി അനുഗ്രഹം നേർന്നു!</span>
-          <span style={{ fontSize: '1rem' }}>✨</span>
+          <GoldSparkleSvg size={16} />
         </div>
       )}
 
@@ -63,7 +64,7 @@ export default function MobileActionDock() {
           aria-label="Shower flower blessings"
           title="Shower Flower Blessings (പുഷ്പവൃഷ്ടി)"
         >
-          <span className="flower-icon">🌸</span>
+          <span className="flower-icon"><BlossomPetalSvg size={20} /></span>
           <span className="flower-btn-label">Bless Couple</span>
         </button>
       </div>
@@ -87,11 +88,12 @@ export default function MobileActionDock() {
 
             {/* Centre: Bless button — highlighted */}
             <button
+              type="button"
               onClick={triggerFlowerShower}
               className="dock-item dock-bless"
               aria-label="Shower flower blessings on the couple"
             >
-              <span style={{ fontSize: '1.4rem', lineHeight: 1 }}>🌸</span>
+              <BlossomPetalSvg size={22} />
               <span className="dock-label">Bless</span>
             </button>
 

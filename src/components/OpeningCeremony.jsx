@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import confetti from 'canvas-confetti';
 import { Sparkles } from 'lucide-react';
 import { weddingConfig } from '../data/weddingConfig';
+import { NilavilakkuSvg, LotusOrnamentSvg, TapTouchSvg } from './GoldOrnaments';
 
 export default function OpeningCeremony({ onOpen }) {
   const [isOpening, setIsOpening] = useState(false);
@@ -78,7 +79,7 @@ export default function OpeningCeremony({ onOpen }) {
     else playChimeSound().catch(() => {});
 
     triggerOpeningSparkles();
-    if (onOpen) onOpen();
+    if (onOpen) onOpen(fromUserGesture);
 
     // Wait for door swing animation to finish, then unmount
     setTimeout(() => setIsClosed(true), 1400);
@@ -115,7 +116,7 @@ export default function OpeningCeremony({ onOpen }) {
           <div className="door-arch-inset">
             <div className="door-invocation">
               <span className="font-malayalam door-sloka">॥ ശ്രീ ഗുരുഭ്യോ നമഃ ॥</span>
-              <span className="door-sub-motif">❦</span>
+              <span className="door-sub-motif"><LotusOrnamentSvg size={18} /></span>
             </div>
             <div className="door-monogram-ring">
               <span className="door-monogram font-royal">M</span>
@@ -123,7 +124,7 @@ export default function OpeningCeremony({ onOpen }) {
             </div>
             <div className="door-filigree-bottom">
               <span className="filigree-line" />
-              <span className="filigree-symbol">✤</span>
+              <span className="filigree-symbol"><LotusOrnamentSvg size={14} /></span>
               <span className="filigree-line" />
             </div>
           </div>
@@ -144,7 +145,7 @@ export default function OpeningCeremony({ onOpen }) {
           <div className="door-arch-inset">
             <div className="door-invocation">
               <span className="font-malayalam door-sloka">॥ ശുഭ വിവാഹം ॥</span>
-              <span className="door-sub-motif">❦</span>
+              <span className="door-sub-motif"><LotusOrnamentSvg size={18} /></span>
             </div>
             <div className="door-monogram-ring">
               <span className="door-monogram font-royal">P</span>
@@ -152,7 +153,7 @@ export default function OpeningCeremony({ onOpen }) {
             </div>
             <div className="door-filigree-bottom">
               <span className="filigree-line" />
-              <span className="filigree-symbol">✤</span>
+              <span className="filigree-symbol"><LotusOrnamentSvg size={14} /></span>
               <span className="filigree-line" />
             </div>
           </div>
@@ -167,7 +168,7 @@ export default function OpeningCeremony({ onOpen }) {
       <div className="royal-center-medallion glass-card">
         <div className="medallion-lamp-wrapper">
           <div className="medallion-lamp-halo">
-            <span className="medallion-lamp-icon">🪔</span>
+            <span className="medallion-lamp-icon"><NilavilakkuSvg size={32} /></span>
           </div>
           <span className="medallion-tag">WEDDING INVITATION</span>
         </div>
@@ -196,7 +197,9 @@ export default function OpeningCeremony({ onOpen }) {
         {/* Tap prompt — especially helpful on mobile */}
         {!isOpening && (
           <div className="door-tap-hint">
-            <span className="door-tap-pulse" />
+            <span className="door-tap-pulse">
+              <TapTouchSvg size={22} />
+            </span>
             <span className="door-tap-text">Tap to open</span>
           </div>
         )}

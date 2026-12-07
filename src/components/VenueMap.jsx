@@ -1,8 +1,9 @@
-import React from 'react';
-import { MapPin, Navigation, Car, Compass } from 'lucide-react';
+import React, { useState } from 'react';
+import { MapPin, Navigation, Car, Compass, Hand, Lock } from 'lucide-react';
 import { weddingConfig } from '../data/weddingConfig';
 
 export default function VenueMap() {
+  const [isMapActive, setIsMapActive] = useState(false);
   const encodedQuery = encodeURIComponent(weddingConfig.venue.mapQuery);
   const embedUrl = `https://maps.google.com/maps?q=${encodedQuery}&t=&z=14&ie=UTF8&iwloc=&output=embed`;
 
@@ -31,7 +32,7 @@ export default function VenueMap() {
         </li>
       </ul>
 
-      <div className="map-container">
+      <div className={`map-container ${isMapActive ? 'map-unlocked' : 'map-locked'}`}>
         <iframe
           title="Raj Palace Auditorium Poinachi Location"
           src={embedUrl}
@@ -39,7 +40,30 @@ export default function VenueMap() {
           loading="lazy"
           allowFullScreen
         />
+
+        {!isMapActive ? (
+          <button
+            type="button"
+            className="map-scroll-guard"
+            onClick={() => setIsMapActive(true)}
+            aria-label="Unlock interactive map to pan and zoom"
+          >
+            <span className="map-guard-pill">
+              <Hand size={14} /> Tap map to pan &amp; zoom
+            </span>
+          </button>
+        ) : (
+          <button
+            type="button"
+            className="map-lock-btn"
+            onClick={() => setIsMapActive(false)}
+            aria-label="Lock map for page scrolling"
+          >
+            <Lock size={12} /> Done
+          </button>
+        )}
       </div>
+
       <a
         href={weddingConfig.venue.googleMapsUrl}
         target="_blank"
