@@ -85,13 +85,19 @@ export default function OpeningCeremony({ onOpen }) {
     setTimeout(() => setIsClosed(true), 1400);
   };
 
-  // Auto-open after a generous pause — longer on mobile so it's clearly seen
+  // Lock background scroll while doors are closed; unlock as soon as they open
   useEffect(() => {
-    // Give the page enough time to fully paint before auto-opening
-    const delay = 2200;
-    const timer = setTimeout(() => handleOpenInvitation(false), delay);
-    return () => clearTimeout(timer);
-  }, []);
+    if (isClosed) return;
+    const prevOverflow = document.body.style.overflow;
+    if (!isOpening) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = prevOverflow;
+    }
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [isOpening, isClosed]);
 
   if (isClosed) return null;
 
@@ -102,9 +108,15 @@ export default function OpeningCeremony({ onOpen }) {
     <div
       className={`royal-doors-overlay ${isOpening ? 'doors-opened' : ''}`}
       onClick={() => handleOpenInvitation(true)}
-      role="dialog"
-      aria-modal="true"
-      aria-label="Royal Wedding Doors — tap to open"
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          handleOpenInvitation(true);
+        }
+      }}
+      role="button"
+      tabIndex={0}
+      aria-label="Royal Wedding Doors — tap anywhere to open invitation"
     >
       {/* LEFT DOOR */}
       <div className="royal-door-panel door-left">
