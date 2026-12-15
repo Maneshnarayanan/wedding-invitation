@@ -1,80 +1,127 @@
-import { useEffect, useRef } from 'react';
+import React, { useEffect, useImperativeHandle, useRef, forwardRef } from 'react';
 import bgMusic from '../assets/bgmusic.m4a';
 
 /**
- * Headless background audio player using src/assets/bgmusic.m4a.
- * Attempts immediate playback on mount and automatically unlocks/starts
- * on the first user gesture anywhere on the page if browser autoplay blocks it.
+ * Headless background audio player using faststart src/assets/bgmusic.m4a.
+ * - Exposes startMusic() so OpeningCeremony's tap-to-open gesture can unlock
+ *   playback synchronously inside the trusted click event.
+ * - Falls back to capture listeners on touchend/click/keydown and auto-resumes
+ *   after network buffering on slow mobile connections.
  */
-export default function MusicPlayer() {
+const MusicPlayer = forwardRef(function MusicPlayer(_, ref) {
   const audioRef = useRef(null);
+  const isPlayingRef = useRef(false);
+  const playInFlightRef = useRef(false);
+  const userUnlockedRef = useRef(false);
 
-  useEffect(() => {
-    const audio = new Audio(bgMusic);
-    audio.loop = true;
-    audio.preload = 'auto';
-    audio.playsInline = true;
-    audio.volume = 0.7;
-    audioRef.current = audio;
+  const attemptPlay = (fromUserGesture = false) => {
+    const audio = audioRef.current;
+    if (!audio || document.hidden) return;
+    if (fromUserGesture) {
+      userUnlockedRef.current = true;
+    }
+    if (!audio.paused && audio.currentTime > 0) {
+      isPlayingRef.current = true;
+      return;
+    }
+    if (playInFlightRef.current) return;
 
-    let active = true;
-
-    const removeUnlockListeners = () => {
-      window.removeEventListener('pointerdown', tryPlay, true);
-      window.removeEventListener('touchstart', tryPlay, true);
-      window.removeEventListener('touchend', tryPlay, true);
-      window.removeEventListener('click', tryPlay, true);
-      window.removeEventListener('keydown', tryPlay, true);
-    };
-
-    const tryPlay = () => {
-      if (!active || document.hidden || !audioRef.current) return;
-      const playPromise = audioRef.current.play();
+    playInFlightRef.current = true;
+    try {
+      const playPromise = audio.play();
       if (playPromise && typeof playPromise.then === 'function') {
         playPromise
           .then(() => {
-            removeUnlockListeners();
+            playInFlightRef.current = false;
+            isPlayingRef.current = true;
           })
           .catch(() => {
-            // Autoplay blocked until a real user gesture; listeners remain active
+            playInFlightRef.current = false;
+            // Keep listeners active until a valid user gesture succeeds
           });
       } else {
-        removeUnlockListeners();
+        playInFlightRef.current = false;
+        isPlayingRef.current = true;
       }
+    } catch (_) {
+      playInFlightRef.current = false;
+    }
+  };
+
+  useImperativeHandle(ref, () => ({
+    startMusic: () => attemptPlay(true),
+  }));
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    audio.volume = 0.72;
+    audio.setAttribute('webkit-playsinline', 'true');
+
+    const handleGesture = () => attemptPlay(true);
+
+    const removeGestureListeners = () => {
+      window.removeEventListener('touchend', handleGesture, true);
+      window.removeEventListener('click', handleGesture, true);
+      window.removeEventListener('keydown', handleGesture, true);
     };
 
-    // Attempt immediate background playback on mount
-    tryPlay();
+    const onPlaying = () => {
+      isPlayingRef.current = true;
+      playInFlightRef.current = false;
+      removeGestureListeners();
+    };
 
-    // Unlock on the first touch, tap, click, or key press anywhere
-    window.addEventListener('pointerdown', tryPlay, { capture: true, passive: true });
-    window.addEventListener('touchstart', tryPlay, { capture: true, passive: true });
-    window.addEventListener('touchend', tryPlay, { capture: true, passive: true });
-    window.addEventListener('click', tryPlay, { capture: true, passive: true });
-    window.addEventListener('keydown', tryPlay, { capture: true, passive: true });
+    const onCanPlay = () => {
+      // If the user already tapped while the track was still buffering on slow mobile data, resume now
+      if (userUnlockedRef.current && audio.paused && !document.hidden) {
+        attemptPlay(false);
+      }
+    };
 
     const onVisibilityChange = () => {
       if (!audioRef.current) return;
       if (document.hidden) {
         audioRef.current.pause();
-      } else {
-        tryPlay();
+      } else if (isPlayingRef.current || userUnlockedRef.current) {
+        attemptPlay(false);
       }
     };
 
+    audio.addEventListener('playing', onPlaying);
+    audio.addEventListener('canplay', onCanPlay);
     document.addEventListener('visibilitychange', onVisibilityChange);
 
+    // Only use trusted activation events (touchend, click, keydown) — avoids pointerdown/touchstart AbortError on iOS
+    window.addEventListener('touchend', handleGesture, { capture: true, passive: true });
+    window.addEventListener('click', handleGesture, { capture: true, passive: true });
+    window.addEventListener('keydown', handleGesture, { capture: true, passive: true });
+
+    // Attempt immediate playback for browsers that allow unmuted autoplay;
+    // otherwise load metadata so faststart header buffers right away.
+    attemptPlay(false);
+
     return () => {
-      active = false;
-      removeUnlockListeners();
+      removeGestureListeners();
+      audio.removeEventListener('playing', onPlaying);
+      audio.removeEventListener('canplay', onCanPlay);
       document.removeEventListener('visibilitychange', onVisibilityChange);
-      if (audioRef.current) {
-        audioRef.current.pause();
-        audioRef.current.src = '';
-        audioRef.current = null;
-      }
+      audio.pause();
     };
   }, []);
 
-  return null;
-}
+  return (
+    <audio
+      ref={audioRef}
+      src={bgMusic}
+      loop
+      preload="auto"
+      playsInline
+      style={{ display: 'none' }}
+      aria-hidden="true"
+    />
+  );
+});
+
+export default MusicPlayer;

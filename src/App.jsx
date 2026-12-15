@@ -1,11 +1,11 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import Navbar from './components/Navbar';
 import BackgroundSparkles from './components/BackgroundSparkles';
 import PetalsCanvas from './components/PetalsCanvas';
 import Hero from './components/Hero';
 import CoupleStory from './components/CoupleStory';
 import EventsTimeline from './components/EventsTimeline';
-import PhotoGallery from './components/PhotoGallery';
+// import PhotoGallery from './components/PhotoGallery';
 import Footer from './components/Footer';
 import OpeningCeremony from './components/OpeningCeremony';
 import MobileActionDock from './components/MobileActionDock';
@@ -42,22 +42,29 @@ function useScrollReveal() {
 export default function App() {
   useScrollReveal();
   useScroll3DDepth();
+  const musicPlayerRef = useRef(null);
+
+  const handleOpenCeremony = (fromUserGesture) => {
+    if (fromUserGesture) {
+      musicPlayerRef.current?.startMusic();
+    }
+  };
 
   return (
     <div className="wedding-app">
       <BackgroundSparkles />
       <PetalsCanvas />
-      <OpeningCeremony />
+      <OpeningCeremony onOpen={handleOpenCeremony} />
       <Navbar />
 
       <main>
         <Hero />
         <EventsTimeline />
         <CoupleStory />
-        <PhotoGallery />
+        {/* <PhotoGallery /> */}
       </main>
 
-      <MusicPlayer />
+      <MusicPlayer ref={musicPlayerRef} />
       <MobileActionDock />
       <Footer />
     </div>

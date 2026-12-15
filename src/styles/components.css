@@ -2244,8 +2244,8 @@
   }
 
   .hero-bg-image {
-    object-position: 48% 14%;
-    filter: brightness(0.76) saturate(0.95) contrast(1.03);
+    object-position: center 75%;
+    filter: brightness(0.84) saturate(0.96) contrast(1.03);
     transform: none;
   }
 
@@ -2253,14 +2253,14 @@
     background:
       linear-gradient(
         to bottom,
-        rgba(8, 11, 18, 0.52) 0%,
-        rgba(8, 11, 18, 0.08) 22%,
+        rgba(8, 11, 18, 0.46) 0%,
+        rgba(8, 11, 18, 0.04) 22%,
         rgba(8, 11, 18, 0.14) 44%,
-        rgba(8, 11, 18, 0.72) 72%,
-        rgba(8, 11, 18, 0.96) 90%,
+        rgba(8, 11, 18, 0.78) 72%,
+        rgba(8, 11, 18, 0.97) 90%,
         #080B12 100%
       ),
-      radial-gradient(ellipse at 50% 24%, rgba(229, 165, 0, 0.12) 0%, transparent 65%);
+      radial-gradient(ellipse at 50% 34%, rgba(229, 165, 0, 0.12) 0%, transparent 65%);
   }
 
   .hero-mandala {
@@ -2270,10 +2270,10 @@
     height: 108vw;
   }
 
-  /* Leave upper portrait open for faces, start typography cleanly below */
+  /* Leave sunset sky & faces open above, start typography below faces */
   .hero-cover {
     flex: 0 0 auto;
-    padding: clamp(16.5rem, 42svh, 21rem) 1.15rem 0.75rem;
+    padding: clamp(18rem, 44svh, 22rem) 1.15rem 0.75rem;
     min-height: auto;
     justify-content: flex-end;
     align-items: center;
@@ -2594,8 +2594,8 @@
    SMALL PHONES — 400px and below
 ═══════════════════════════════════════════════════════════════ */
 @media (max-width: 400px) {
-  .hero-bg { height: 64svh; }
-  .hero-cover { padding: clamp(14.5rem, 39svh, 17.5rem) 1rem 0.6rem; }
+  .hero-bg { height: 65svh; }
+  .hero-cover { padding: clamp(15.5rem, 41svh, 18.5rem) 1rem 0.6rem; }
   .hero-names { font-size: clamp(1.9rem, 9.8vw, 2.4rem); }
   .hero-names .ampersand { font-size: clamp(2rem, 10.8vw, 2.7rem); }
   .hero-actions .btn-gold-primary,

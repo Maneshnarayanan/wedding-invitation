@@ -75,11 +75,13 @@ export default function OpeningCeremony({ onOpen }) {
     if (isOpening) return;
     setIsOpening(true);
 
+    // Trigger background music synchronously first inside the user gesture
+    if (onOpen) onOpen(fromUserGesture);
+
     if (fromUserGesture) playChimeSound();
     else playChimeSound().catch(() => {});
 
     triggerOpeningSparkles();
-    if (onOpen) onOpen(fromUserGesture);
 
     // Wait for door swing animation to finish, then unmount
     setTimeout(() => setIsClosed(true), 1400);

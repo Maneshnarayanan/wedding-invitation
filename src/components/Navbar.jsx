@@ -29,7 +29,7 @@ export default function Navbar() {
     { label: 'Couple', href: '#couple' },
     { label: 'Ceremony', href: '#events' },
     { label: 'Venue', href: '#venue' },
-    { label: 'Gallery', href: '#gallery' },
+    // { label: 'Gallery', href: '#gallery' },
   ];
 
   return (

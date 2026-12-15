@@ -24,11 +24,11 @@ export default function Hero() {
   return (
     <section className="hero-section" id="home">
 
-      {/* ── Layered Background (First Couple Photo) ── */}
+      {/* ── Layered Background ── */}
       <div className="hero-bg">
         <img
           ref={bgRef}
-          src={weddingConfig.couplePhotoFirst}
+          src={weddingConfig.heroBgPhoto}
           alt={`${weddingConfig.groom.fullName} & ${weddingConfig.bride.fullName}`}
           className="hero-bg-image"
           fetchPriority="high"

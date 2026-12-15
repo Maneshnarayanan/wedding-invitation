@@ -1,4 +1,5 @@
 // Real Couple Photos
+import heroBgPhoto from '../assets/images_web/newbackround image.png';
 import couplePhotoFirst from '../assets/images_web/profilepictogether_first.jpg';
 import couplePhotoSecond from '../assets/images_web/profilepic_together_second.jpg';
 import ringPhoto from '../assets/images_web/ring_focused.jpg';
@@ -10,6 +11,7 @@ import brideFocusPhoto from '../assets/images_web/bride_focus_portrait.jpg';
 
 // Keralam Traditional Wedding Configuration
 export const weddingConfig = {
+  heroBgPhoto: heroBgPhoto,
   couplePhoto: couplePhotoFirst,
   couplePhotoFirst: couplePhotoFirst,
   couplePhotoSecond: couplePhotoSecond,
@@ -31,19 +33,19 @@ export const weddingConfig = {
   weddingDateFormatted: "Sunday, January 3, 2027",
   muhurthamTime: "11:00 AM - 11:46 AM",
   malayalamDate: "1202 ധനു 18, ഞായറാഴ്ച (Dhanu 18)",
-  
+
   hashtag: "#ManeshWedsPooja",
-  
+
   invitationNote: "Together with our families, we warmly invite you to celebrate our wedding and bless our new beginning.",
-  
+
   sacredSloka: {
     sanskrit: "माङ्गल्यं तन्तुनानेन मम जीवनहेतुना। कण्ठे बध्नामि सुभगे त्वं जीव शरदः शतम्॥",
     malayalam: "മാംഗല്യം തന്തുനാനേന മമ ജീവനഹേതുനാ | കണ്ഠേ ബധ്നാമി സുഭഗേ ത്വം ജീവ ശരദഃ ശതം ||",
     meaning: "\"This auspicious thread (Thali), the foundation of my life, I tie around your neck, O blessed one. May you live happily with me for a hundred autumns.\""
   },
-  
+
   keralaBlessing: "ഈ ശുഭമുഹൂർത്തത്തിൽ ഞങ്ങളെ അനുഗ്രഹിക്കുവാൻ താങ്കളുടെയും കുടുംബത്തിന്റെയും മംഗളസാന്നിധ്യം സ്നേഹപൂർവ്വം അഭ്യർത്ഥിക്കുന്നു.",
-  
+
   loveQuote: "United by sacred vows, blessed by elders, bound together for eternity.",
 
   events: [
